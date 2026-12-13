@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "8d74a57aadafa82413b97f04af34c2b363427eef",
+  "upstream_files": [
+    "FormalConjectures/WrittenOnTheWallII/GraphConjecture422c.lean",
+    "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean"
+  ],
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsDominating",
+    "SimpleGraph.IsIndepDominating",
+    "SimpleGraph.indepDominationNumber"
+  ]
+}

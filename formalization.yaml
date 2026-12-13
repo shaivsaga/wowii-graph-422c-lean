@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Formalization of Zixuan He's counterexample to WOWII Conjecture 422c
+  author: Markus Pattung
+  authors:
+  - Markus Pattung
+  responsible_maintainers:
+  - Markus Pattung
+  license: Apache-2.0
+  description: Compact self-contained Lean 4 / Mathlib formalization of Zixuan He's 162-vertex connected
+    algebraic counterexample (complete join of two copies of K_9 with 8 leaves attached to each clique
+    vertex; doi:10.5281/zenodo.24670208) refuting Written on the Wall II Conjecture 422c.
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+sources:
+- title: Disproof of Written on the Wall II Conjecture 422c
+  authors:
+  - Zixuan He
+  id: https://doi.org/10.5281/zenodo.24670208
+  location: Zenodo preprint (2026), doi:10.5281/zenodo.24670208
+  type: preprint
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Written on the Wall II, Conjectures of Graffiti.pc
+  authors:
+  - Ermelinda DeLaVina
+  id: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  location: Conjecture 422c
+  type: website
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/WrittenOnTheWallII/GraphConjecture422c.lean
+  relationship: builds-on
+  note: Proves WrittenOnTheWallII.GraphConjecture422c.conjecture422c with the exact upstream theorem signature.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean
+  relationship: builds-on
+  note: Copies SimpleGraph.IsDominating, SimpleGraph.IsIndepDominating, SimpleGraph.IsNIndepDominatingSet,
+    and SimpleGraph.indepDominationNumber verbatim for standalone verification.
+status:
+  scope: Formalizes the refutation of WOWII Conjecture 422c via an explicit 162-vertex algebraic counterexample
+    and direct cardinality bounds on independent dominating sets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: WrittenOnTheWallII.GraphConjecture422c.conjecture422c
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Human-directed AI-assisted Lean formalization
+    tool_setup: Lean and Mathlib v4.33.1, leanexport, con-ron, nanoda, and Lake Comparator.
+    prompting_notes: Model Zixuan He's 162-vertex graph algebraically on Bool × (Fin 9 ⊕ (Fin 9 × Fin
+      8)) as the complete join of two copies of K_9 with 8 leaves attached to each clique vertex. Establish
+      connectivity in diameter 2, compute exact vertex degrees (82 for leaves, 97 for clique vertices)
+      via explicit neighbor finsets to conclude A = ∅ and RHS ≤ 0 + 2 * (97 / 3) = 64, exhibit a 65-vertex
+      independent dominating witness for nonemptiness, and prove every independent dominating set stays
+      on one side and has cardinality at least 65.
+fidelity:
+  divergences: Standalone bundle copying the four upstream domination definitions verbatim; the target
+    theorem has the exact upstream signature.
+review:
+  status: self-assessed
+  notes: Verified against Lean/Mathlib v4.33.1 with strict autoImplicit disabled, pp.all statement equality,
+    axiom allowlist [propext, Classical.choice, Quot.sound], and three independent kernels (Lean default,
+    con-ron, nanoda).
+alignment:
+  namespace: WrittenOnTheWallII.GraphConjecture422c
+  definitions:
+  - SimpleGraph.IsDominating
+  - SimpleGraph.IsIndepDominating
+  - SimpleGraph.indepDominationNumber
+  statements:
+  - WrittenOnTheWallII.GraphConjecture422c.conjecture422c
+acknowledgements: Built on Lean 4, Mathlib, and Formal Conjectures. See NOTICE for attribution.

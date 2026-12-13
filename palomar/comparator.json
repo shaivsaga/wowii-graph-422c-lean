@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture422c.conjecture422c"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsDominating",
+    "SimpleGraph.IsIndepDominating",
+    "SimpleGraph.indepDominationNumber"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
